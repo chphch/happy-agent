@@ -11,7 +11,7 @@ overrides:
   '@slopus/happy-agent-supervisor-linux-arm64': npm:@slopus/happy-agent-supervisor@0.0.21-linux-arm64
   '@slopus/happy-agent-supervisor-linux-x64': npm:@slopus/happy-agent-supervisor@0.0.21-linux-x64
   '@slopus/happy-agent-supervisor-win32-x64': npm:@slopus/happy-agent-supervisor@0.0.21-win32-x64
-  '@slopus/happy-providers': 0.0.72
+  '@slopus/happy-providers': link:./packages/happy-providers
   '@steve.kite/stdlib': 0.0.12
 
 packageExtensionsChecksum: sha256-+0PWOZzYyGh0J39IGr31jzXVhDJkMVXsQSzcdAJjSio=
@@ -93,7 +93,7 @@ importers:
         version: 0.34.49
       '@slopus/happy-agent-base':
         specifier: 0.0.69
-        version: 0.0.69(@opentelemetry/api@1.9.1)(@types/pg@8.15.6)(sql.js@1.14.1)(ws@8.21.1)(zod@4.4.3)
+        version: 0.0.69(@opentelemetry/api@1.9.1)(@types/pg@8.15.6)(sql.js@1.14.1)
       '@slopus/happy-agent-client':
         specifier: 0.0.189
         version: 0.0.189
@@ -107,8 +107,8 @@ importers:
         specifier: 0.0.21
         version: 0.0.21
       '@slopus/happy-providers':
-        specifier: 0.0.72
-        version: 0.0.72(ws@8.21.1)(zod@4.4.3)
+        specifier: link:../happy-providers
+        version: link:../happy-providers
       '@steve.kite/stdlib':
         specifier: 0.0.12
         version: 0.0.12
@@ -147,8 +147,8 @@ importers:
         specifier: ^0.34.49
         version: 0.34.49
       '@slopus/happy-providers':
-        specifier: 0.0.72
-        version: 0.0.72(ws@8.21.1)(zod@4.4.3)
+        specifier: link:../happy-providers
+        version: link:../happy-providers
       '@steve.kite/stdlib':
         specifier: 0.0.12
         version: 0.0.12
@@ -254,7 +254,7 @@ importers:
         version: link:../happy-agent
       '@slopus/happy-agent-base':
         specifier: npm:@slopus/happy-agent-base@0.0.69
-        version: 0.0.69(@opentelemetry/api@1.9.1)(@types/pg@8.15.6)(sql.js@1.14.1)(ws@8.21.1)(zod@4.4.3)
+        version: 0.0.69(@opentelemetry/api@1.9.1)(@types/pg@8.15.6)(sql.js@1.14.1)
       '@slopus/happy-agent-client':
         specifier: 0.0.189
         version: 0.0.189
@@ -265,8 +265,8 @@ importers:
         specifier: workspace:*
         version: link:../happy-agent-modules
       '@slopus/happy-providers':
-        specifier: 0.0.72
-        version: 0.0.72(ws@8.21.1)(zod@4.4.3)
+        specifier: link:../happy-providers
+        version: link:../happy-providers
       '@steve.kite/stdlib':
         specifier: 0.0.12
         version: 0.0.12
@@ -302,8 +302,8 @@ importers:
         specifier: workspace:*
         version: link:../happy-agent-gym
       '@slopus/happy-providers':
-        specifier: 0.0.72
-        version: 0.0.72(ws@8.21.1)(zod@4.4.3)
+        specifier: link:../happy-providers
+        version: link:../happy-providers
       '@steve.kite/stdlib':
         specifier: 0.0.12
         version: 0.0.12
@@ -395,8 +395,8 @@ importers:
         specifier: npm:@slopus/happy-agent-compute@0.1.30
         version: 0.1.30
       '@slopus/happy-providers':
-        specifier: 0.0.72
-        version: 0.0.72(ws@8.21.1)(zod@4.4.3)
+        specifier: link:../happy-providers
+        version: link:../happy-providers
       '@steve.kite/stdlib':
         specifier: 0.0.12
         version: 0.0.12
@@ -454,7 +454,7 @@ importers:
     devDependencies:
       '@slopus/happy-agent-base':
         specifier: npm:@slopus/happy-agent-base@0.0.69
-        version: 0.0.69(@opentelemetry/api@1.9.1)(@types/pg@8.15.6)(sql.js@1.14.1)(ws@8.21.1)(zod@4.4.3)
+        version: 0.0.69(@opentelemetry/api@1.9.1)(@types/pg@8.15.6)(sql.js@1.14.1)
       '@types/markdown-it':
         specifier: 14.1.2
         version: 14.1.2
@@ -2028,10 +2028,6 @@ packages:
     os: [win32]
     hasBin: true
 
-  '@slopus/happy-providers@0.0.72':
-    resolution: {integrity: sha512-TQ6/XULsIyzYIg7m50q3bcKapgEQbeWbXPxybj/xhOp31LFz0Pu95rtj5/WCWDC7Ro/izuAILI8G3c/xrG3WgA==}
-    engines: {bun: '>=1.4.0', node: '>=22.19.0'}
-
   '@smithy/abort-controller@2.2.0':
     resolution: {integrity: sha512-wRlta7GuLWpTqtFfGo+nZyOO1vEvewdNR1R4rTxpC8XU6vG/NDyrFBhwLZsqg1NUoR1noVaXJPC/7ZK47QCySw==}
     engines: {node: '>=14.0.0'}
@@ -2039,10 +2035,16 @@ packages:
   '@smithy/core@3.29.8':
     resolution: {integrity: sha512-rpCbCV+TimOBi3VLNBMmtTvgfOWcFIEAru3+TFlG87SL2F+te4jOnnNR+cf3uR4eJ5Qf4LnT80fqnBKgPRS6zA==}
     engines: {node: '>=18.0.0'}
+    deprecated: |-
+      Deprecated due to a bug in custom logger data redaction. Upgrade to the latest version. If you used a custom logger with this
+        version, review your logs and rotate any credentials or other secrets. See https://github.com/aws/aws-sdk-js-v3/issues/8393.
 
   '@smithy/core@3.33.2':
     resolution: {integrity: sha512-CUGXpnPkVdjUCbix+83sWLW9VFgQOm44MDOx/ihITJMAnOZKvL8YYIc7DR9pP/tZ8CIRvMiON/TucvygqbHO3w==}
     engines: {node: '>=18.0.0'}
+    deprecated: |-
+      Deprecated due to a bug in custom logger data redaction. Upgrade to the latest version. If you used a custom logger with this
+        version, review your logs and rotate any credentials or other secrets. See https://github.com/aws/aws-sdk-js-v3/issues/8393.
 
   '@smithy/credential-provider-imds@4.4.13':
     resolution: {integrity: sha512-X+2HNZhWi5i3rJsCas0LPf6fTQUaKyJ40zd8aTO/bwpRfpU3biYaqLr7C1WMibL7PVKJalpi1PyybjGPNoHC8Q==}
@@ -5282,19 +5284,18 @@ snapshots:
 
   '@slopus/ghostty-web@0.1.3': {}
 
-  '@slopus/happy-agent-base@0.0.69(@opentelemetry/api@1.9.1)(@types/pg@8.15.6)(sql.js@1.14.1)(ws@8.21.1)(zod@4.4.3)':
+  '@slopus/happy-agent-base@0.0.69(@opentelemetry/api@1.9.1)(@types/pg@8.15.6)(sql.js@1.14.1)':
     dependencies:
       '@electric-sql/pglite': 0.5.5
       '@libsql/client': 0.18.0(patch_hash=90434d5ce5f0f99730247b66b6916a4a40d3019cdf938903efa57e36177f75f8)
       '@paralleldrive/cuid2': 3.3.0
       '@sinclair/typebox': 0.34.49
-      '@slopus/happy-providers': 0.0.72(ws@8.21.1)(zod@4.4.3)
+      '@slopus/happy-providers': link:packages/happy-providers
       '@steve.kite/stdlib': 0.0.12
       drizzle-orm: 0.45.2(@electric-sql/pglite@0.5.5)(@libsql/client@0.18.0(patch_hash=90434d5ce5f0f99730247b66b6916a4a40d3019cdf938903efa57e36177f75f8))(@opentelemetry/api@1.9.1)(@types/pg@8.15.6)(postgres@3.4.9)(sql.js@1.14.1)
       postgres: 3.4.9
     transitivePeerDependencies:
       - '@aws-sdk/client-rds-data'
-      - '@cfworker/json-schema'
       - '@cloudflare/workers-types'
       - '@libsql/client-wasm'
       - '@neondatabase/serverless'
@@ -5321,10 +5322,7 @@ snapshots:
       - prisma
       - sql.js
       - sqlite3
-      - supports-color
       - utf-8-validate
-      - ws
-      - zod
 
   '@slopus/happy-agent-client@0.0.189':
     dependencies:
@@ -5373,38 +5371,6 @@ snapshots:
 
   '@slopus/happy-agent-supervisor@0.0.21-win32-x64':
     optional: true
-
-  '@slopus/happy-providers@0.0.72(ws@8.21.1)(zod@4.4.3)':
-    dependencies:
-      '@agentclientprotocol/sdk': 1.9.0(zod@4.4.3)
-      '@anthropic-ai/bedrock-sdk': 0.32.0(zod@4.4.3)
-      '@anthropic-ai/claude-agent-sdk': 0.3.321(@anthropic-ai/sdk@0.110.0(zod@4.4.3))(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3))(zod@4.4.3)
-      '@anthropic-ai/sdk': 0.110.0(zod@4.4.3)
-      '@aws-sdk/credential-provider-node': 3.972.71
-      '@modelcontextprotocol/sdk': 1.29.0(zod@4.4.3)
-      '@openai/codex': 0.160.1
-      '@sinclair/typebox': 0.34.49
-      '@smithy/hash-node': 4.5.2
-      '@smithy/signature-v4': 5.6.9
-      '@steve.kite/stdlib': 0.0.12
-      deunicode: 1.0.7
-      openai: 6.46.0(@aws-sdk/credential-provider-node@3.972.71)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.6.9)(ws@8.21.1)(zod@4.4.3)
-      undici: 8.8.0
-      wink-porter2-stemmer: 2.0.1
-    optionalDependencies:
-      '@anthropic-ai/claude-agent-sdk-darwin-arm64': 0.3.321
-      '@anthropic-ai/claude-agent-sdk-darwin-x64': 0.3.321
-      '@anthropic-ai/claude-agent-sdk-linux-arm64': 0.3.321
-      '@anthropic-ai/claude-agent-sdk-linux-arm64-musl': 0.3.321
-      '@anthropic-ai/claude-agent-sdk-linux-x64': 0.3.321
-      '@anthropic-ai/claude-agent-sdk-linux-x64-musl': 0.3.321
-      '@anthropic-ai/claude-agent-sdk-win32-arm64': 0.3.321
-      '@anthropic-ai/claude-agent-sdk-win32-x64': 0.3.321
-    transitivePeerDependencies:
-      - '@cfworker/json-schema'
-      - supports-color
-      - ws
-      - zod
 
   '@smithy/abort-controller@2.2.0':
     dependencies:
